@@ -1,0 +1,171 @@
+[
+    {
+        "key": "group_iem_place",
+        "title": "Place",
+        "fields": [
+            {
+                "key": "field_iem_attendanceMode",
+                "label": "Attendance mode",
+                "name": "attendanceMode",
+                "aria-label": "",
+                "type": "button_group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "offline": "On site",
+                    "online": "Online",
+                    "hybrid": "On site and online"
+                },
+                "default_value": "offline",
+                "return_format": "value",
+                "allow_null": 0,
+                "layout": "horizontal"
+            },
+            {
+                "key": "field_iem_locationType",
+                "label": "Where",
+                "name": "locationType",
+                "aria-label": "",
+                "type": "button_group",
+                "instructions": "\"At your school\" means the organizer comes to (or delivers to) the booking school.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_iem_attendanceMode",
+                            "operator": "!=",
+                            "value": "online"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "venue": "At a venue",
+                    "school": "At your school"
+                },
+                "default_value": "venue",
+                "return_format": "value",
+                "allow_null": 0,
+                "layout": "horizontal"
+            },
+            {
+                "key": "field_iem_locationName",
+                "label": "Location name",
+                "name": "locationName",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_iem_attendanceMode",
+                            "operator": "!=",
+                            "value": "online"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "E.g. Pedagogiskt center",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_iem_locationAddress",
+                "label": "Address",
+                "name": "locationAddress",
+                "aria-label": "",
+                "type": "google_map",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_iem_attendanceMode",
+                            "operator": "!=",
+                            "value": "online"
+                        },
+                        {
+                            "field": "field_iem_locationType",
+                            "operator": "==",
+                            "value": "venue"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "center_lat": "56.0465",
+                "center_lng": "12.6945",
+                "zoom": 13,
+                "height": ""
+            },
+            {
+                "key": "field_iem_onlineUrl",
+                "label": "Online link",
+                "name": "onlineUrl",
+                "aria-label": "",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_iem_attendanceMode",
+                            "operator": "!=",
+                            "value": "offline"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "https://"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "offering"
+                }
+            ]
+        ],
+        "menu_order": 2,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "left",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "discussion",
+            "comments",
+            "format",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1
+    }
+]
