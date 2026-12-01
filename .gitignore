@@ -72,3 +72,5 @@ wp-content
 
 # .vscode settings
 !.vscode
+# python bytecode from the release tooling tests
+__pycache__/

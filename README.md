@@ -58,6 +58,33 @@ Seeds the pilot examples on a local site (replaces earlier seeded posts):
 wp eval-file wp-content/plugins/api-internal-events-manager/scripts/seed-test-data.php --url=localhost:8080/pc/
 ```
 
+## Deploy
+
+Releases follow the same flow as
+[api-sponsor-manager](https://github.com/helsingborg-stad/api-sponsor-manager).
+Pushes to `main` and manual runs of **Publish Composer release** create
+semantic-versioned releases from Git history (GitVersion). The workflow updates
+the version in the plugin header, runs the tests and publishes
+`api-internal-events-manager-<version>.zip`. Version commits do not trigger
+another release.
+
+The ZIP is for Composer, not direct WordPress installation. It contains the
+runtime source and translations, but no `vendor/` directory: the consuming
+project installs the PHP dependencies, so shared packages such as `wpservice`
+are loaded once, in the same version as the theme. Load the project's Composer
+autoloader before WordPress loads this plugin (municipio-deployment does this in
+`wp-config.php`). A source checkout uses its own `vendor/autoload.php` after
+`composer install`.
+
+The package must be registered on Packagist. After a release, check that it is
+indexed with `bash scripts/check_packagist_release.sh <version>`.
+
+Release tooling tests:
+
+```sh
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
 ## License
 
 MIT
