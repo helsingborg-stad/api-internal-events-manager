@@ -5,7 +5,11 @@ namespace InternalEventsManager\Taxonomies;
 use InternalEventsManager\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
+use WpService\Contracts\GetOption;
 use WpService\Contracts\RegisterTaxonomy;
+use WpService\Contracts\TermExists;
+use WpService\Contracts\UpdateOption;
+use WpService\Contracts\WpInsertTerm;
 
 abstract class Taxonomy implements Hookable
 {
@@ -15,8 +19,9 @@ abstract class Taxonomy implements Hookable
     abstract public function getLabelSingular(): string;
     abstract public function getLabelPlural(): string;
 
-    public function __construct(protected AddAction&RegisterTaxonomy&__ $wpService)
-    {
+    public function __construct(
+        protected AddAction&RegisterTaxonomy&__&GetOption&UpdateOption&TermExists&WpInsertTerm $wpService
+    ) {
     }
 
     public function addHooks(): void
@@ -59,12 +64,41 @@ abstract class Taxonomy implements Hookable
         ];
     }
 
+    /**
+     * Creates the seed terms once per site. A hash of the seed slugs is stored
+     * in an option, so the terms are only checked again when the seed changes.
+     */
     public function seed(): void
     {
-        foreach ($this->getSeed() as $slug => $name) {
-            if (!term_exists($slug, $this->getName())) {
-                wp_insert_term($name, $this->getName(), ['slug' => $slug]);
+        $seed = $this->getSeed();
+
+        if (empty($seed)) {
+            return;
+        }
+
+        $optionName = 'internal_events_manager_seeded_' . $this->getName();
+        $seedHash   = md5(implode(',', array_keys($seed)));
+
+        if ($this->wpService->getOption($optionName) === $seedHash) {
+            return;
+        }
+
+        $allTermsExist = true;
+
+        foreach ($seed as $slug => $name) {
+            if ($this->wpService->termExists($slug, $this->getName())) {
+                continue;
             }
+
+            $result = $this->wpService->wpInsertTerm($name, $this->getName(), ['slug' => $slug]);
+
+            if ($result instanceof \WP_Error) {
+                $allTermsExist = false;
+            }
+        }
+
+        if ($allTermsExist) {
+            $this->wpService->updateOption($optionName, $seedHash, false);
         }
     }
 
