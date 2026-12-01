@@ -28,7 +28,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'rows_per_page' => 20,
                 'sub_fields' => array(
                     0 => array(
-                        'key' => 'field_iem_date',
+                        'key' => 'field_iem_occasionDate',
                         'label' => __('Date', 'api-internal-events-manager'),
                         'name' => 'date',
                         'aria-label' => '',
