@@ -26,8 +26,19 @@ if (!defined('WPINC')) {
 define('INTERNAL_EVENTS_MANAGER_PATH', plugin_dir_path(__FILE__));
 define('INTERNAL_EVENTS_MANAGER_URL', plugins_url('', __FILE__));
 
-if (file_exists(INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php')) {
-    require INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php';
+// Source checkouts have their own autoloader; Composer consumers load theirs.
+if (is_file(INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php')) {
+    require_once INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php';
+}
+
+foreach ([
+    \InternalEventsManager\App::class,
+    \AcfExportManager\AcfExportManager::class,
+    \WpService\Implementations\NativeWpService::class,
+] as $requiredClass) {
+    if (!class_exists($requiredClass)) {
+        throw new \RuntimeException('Internal Events Manager requires its Composer dependencies and autoloader.');
+    }
 }
 
 $hooksRegistrar = new HooksRegistrar();

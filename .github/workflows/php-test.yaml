@@ -44,3 +44,6 @@ jobs:
 
     - name: Run unit tests
       run: composer run test
+
+    - name: Run release tooling tests
+      run: python3 -m unittest discover -s scripts -p 'test_*.py'

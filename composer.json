@@ -2,6 +2,10 @@
     "name": "helsingborg-stad/api-internal-events-manager",
     "description": "Creates an api for internal offerings such as courses, workshops and bookable activities for schools.",
     "type": "wordpress-plugin",
+    "dist": {
+        "type": "zip",
+        "url": "https://github.com/helsingborg-stad/api-internal-events-manager/releases/download/%prettyVersion%/api-internal-events-manager-%prettyVersion%.zip"
+    },
     "license": "MIT",
     "minimum-stability": "stable",
     "autoload": {
