@@ -1,0 +1,207 @@
+[
+    {
+        "key": "group_iem_time",
+        "title": "Time",
+        "fields": [
+            {
+                "key": "field_iem_occasions",
+                "label": "Occasions",
+                "name": "occasions",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "For offerings with fixed dates. Add one row per occasion.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Add occasion",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_iem_occasionDate",
+                        "label": "Date",
+                        "name": "date",
+                        "aria-label": "",
+                        "type": "date_picker",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "display_format": "Y-m-d",
+                        "return_format": "Y-m-d",
+                        "first_day": 1,
+                        "parent_repeater": "field_iem_occasions"
+                    },
+                    {
+                        "key": "field_iem_startTime",
+                        "label": "Start time",
+                        "name": "startTime",
+                        "aria-label": "",
+                        "type": "time_picker",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "display_format": "H:i",
+                        "return_format": "H:i",
+                        "parent_repeater": "field_iem_occasions"
+                    },
+                    {
+                        "key": "field_iem_endTime",
+                        "label": "End time",
+                        "name": "endTime",
+                        "aria-label": "",
+                        "type": "time_picker",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "display_format": "H:i",
+                        "return_format": "H:i",
+                        "parent_repeater": "field_iem_occasions"
+                    },
+                    {
+                        "key": "field_iem_note",
+                        "label": "Note",
+                        "name": "note",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "E.g. Session 1",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_iem_occasions"
+                    }
+                ]
+            },
+            {
+                "key": "field_iem_availabilityText",
+                "label": "Availability",
+                "name": "availabilityText",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "For offerings without fixed dates.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "E.g. Offered on request during the school year",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_iem_availableFrom",
+                "label": "Available from",
+                "name": "availableFrom",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "Y-m-d",
+                "return_format": "Y-m-d",
+                "first_day": 1
+            },
+            {
+                "key": "field_iem_availableUntil",
+                "label": "Available until",
+                "name": "availableUntil",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "Y-m-d",
+                "return_format": "Y-m-d",
+                "first_day": 1
+            },
+            {
+                "key": "field_iem_bookingPeriod",
+                "label": "Booking period",
+                "name": "bookingPeriod",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "E.g. One term",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "offering"
+                }
+            ]
+        ],
+        "menu_order": 3,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "left",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "discussion",
+            "comments",
+            "format",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1
+    }
+]

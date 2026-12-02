@@ -1,0 +1,219 @@
+[
+    {
+        "key": "group_iem_filters",
+        "title": "Type & audience",
+        "fields": [
+            {
+                "key": "field_iem_offeringType",
+                "label": "Offering type",
+                "name": "offeringType",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "Upcoming dates: fixed dates with registration. On demand: no fixed dates, booked per school or class.",
+                "required": 1,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "offering-type",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "radio",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_organization",
+                "label": "Organizers",
+                "name": "organization",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "organization",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "multi_select",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_schoolForm",
+                "label": "School forms",
+                "name": "schoolForm",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "school-form",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_audienceNote",
+                "label": "Audience note",
+                "name": "audienceNote",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Free text when the school forms are not precise enough, e.g. \"From grade 4 and up\".",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_iem_participants",
+                "label": "Participants",
+                "name": "participants",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "Does the offering involve students?",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "participants",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_staffRole",
+                "label": "Staff roles",
+                "name": "staffRole",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "staff-role",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_subject",
+                "label": "Subjects",
+                "name": "subject",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "subject",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
+                "key": "field_iem_label",
+                "label": "Labels",
+                "name": "label",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "label",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "offering"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "left",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "discussion",
+            "comments",
+            "format",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1
+    }
+]

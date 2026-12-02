@@ -1,0 +1,52 @@
+{
+    "name": "helsingborg-stad/api-internal-events-manager",
+    "description": "Creates an api for internal offerings such as courses, workshops and bookable activities for schools.",
+    "type": "wordpress-plugin",
+    "dist": {
+        "type": "zip",
+        "url": "https://github.com/helsingborg-stad/api-internal-events-manager/releases/download/%prettyVersion%/api-internal-events-manager-%prettyVersion%.zip"
+    },
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "InternalEventsManager\\": "source/php/"
+        }
+    },
+    "require": {
+        "php": ">=8.1",
+        "helsingborg-stad/acf-export-manager": ">=1.0.0",
+        "helsingborg-stad/wpservice": "^2.0"
+    },
+    "require-dev": {
+        "codedungeon/phpunit-result-printer": "^0.32.0",
+        "squizlabs/php_codesniffer": "^3.7",
+        "wp-coding-standards/wpcs": "^3.0",
+        "brainmaestro/composer-git-hooks": "^2.8",
+        "php-stubs/wordpress-stubs": "dev-master",
+        "phpunit/phpunit": "^9.6"
+    },
+    "scripts": {
+        "test": "XDEBUG_MODE=off ./vendor/bin/phpunit --testdox --no-coverage",
+        "test:debug": "XDEBUG_MODE=debug ./vendor/bin/phpunit --testdox --no-coverage",
+        "test:coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --testdox",
+        "minimal": "./vendor/bin/phpunit",
+        "php:lint": "./vendor/bin/phpcs -s",
+        "php:fix": "./vendor/bin/phpcbf",
+        "make-pot": "wp i18n make-pot ./ ./languages/api-internal-events-manager.pot --slug=api-internal-events-manager --allow-root",
+        "update-po": "wp i18n update-po ./languages/api-internal-events-manager.pot ./languages/api-internal-events-manager-sv_SE.po --allow-root",
+        "make-mo": "wp i18n make-mo ./languages/api-internal-events-manager-sv_SE.po ./languages/api-internal-events-manager-sv_SE.mo --allow-root"
+    },
+    "extra": {
+        "hooks": {
+            "commit-msg": [
+                "./bin/commit-msg.sh $1"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

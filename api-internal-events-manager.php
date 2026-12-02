@@ -1,0 +1,57 @@
+<?php
+
+/**
+ * Plugin Name:       Internal Events Manager
+ * Plugin URI:        https://github.com/helsingborg-stad/api-internal-events-manager
+ * Description:       Creates an api for internal offerings such as courses, workshops and bookable activities for schools
+ * Version:           0.1.3
+ * Author:            Helsingborg Stad
+ * Author URI:        https://github.com/helsingborg-stad
+ * License:           MIT
+ * License URI:       https://opensource.org/licenses/MIT
+ * Text Domain:       api-internal-events-manager
+ * Domain Path:       /languages
+ */
+
+use InternalEventsManager\App;
+use InternalEventsManager\AppConfig;
+use InternalEventsManager\HooksRegistrar\HooksRegistrar;
+use WpService\Implementations\NativeWpService;
+
+// Protect against direct file access
+if (!defined('WPINC')) {
+    die;
+}
+
+define('INTERNAL_EVENTS_MANAGER_PATH', plugin_dir_path(__FILE__));
+define('INTERNAL_EVENTS_MANAGER_URL', plugins_url('', __FILE__));
+
+// Source checkouts have their own autoloader; Composer consumers load theirs.
+if (is_file(INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php')) {
+    require_once INTERNAL_EVENTS_MANAGER_PATH . 'vendor/autoload.php';
+}
+
+foreach ([
+    \InternalEventsManager\App::class,
+    \AcfExportManager\AcfExportManager::class,
+    \WpService\Implementations\NativeWpService::class,
+] as $requiredClass) {
+    if (!class_exists($requiredClass)) {
+        throw new \RuntimeException('Internal Events Manager requires its Composer dependencies and autoloader.');
+    }
+}
+
+$hooksRegistrar = new HooksRegistrar();
+$wpService      = new NativeWpService();
+
+$app = new App(
+    new AppConfig(),
+    $wpService,
+    $hooksRegistrar
+);
+
+$app->loadPluginTextDomain();
+$app->setupAcfExportManager();
+$app->disableGutenbergEditor();
+$app->setupPostTypes();
+$app->setupTaxonomies();
