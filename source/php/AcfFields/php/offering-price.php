@@ -26,9 +26,9 @@ if (function_exists('acf_add_local_field_group')) {
                 'ui_off_text' => '',
             ),
             1 => array(
-                'key' => 'field_iem_prices',
+                'key' => 'field_iem_pricesList',
                 'label' => __('Prices', 'api-internal-events-manager'),
-                'name' => 'prices',
+                'name' => 'pricesList',
                 'aria-label' => '',
                 'type' => 'repeater',
                 'instructions' => '',
@@ -74,7 +74,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'placeholder' => __('E.g. Student', 'api-internal-events-manager'),
                         'prepend' => '',
                         'append' => '',
-                        'parent_repeater' => 'field_iem_prices',
+                        'parent_repeater' => 'field_iem_pricesList',
                     ),
                     1 => array(
                         'key' => 'field_iem_price',
@@ -97,7 +97,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'step' => '',
                         'prepend' => '',
                         'append' => 'SEK',
-                        'parent_repeater' => 'field_iem_prices',
+                        'parent_repeater' => 'field_iem_pricesList',
                     ),
                     2 => array(
                         'key' => 'field_iem_unit',
@@ -127,7 +127,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'ui' => 0,
                         'ajax' => 0,
                         'placeholder' => '',
-                        'parent_repeater' => 'field_iem_prices',
+                        'parent_repeater' => 'field_iem_pricesList',
                     ),
                 ),
             ),

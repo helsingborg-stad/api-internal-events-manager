@@ -83,9 +83,9 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_iem_occasions',
                     ),
                     3 => array(
-                        'key' => 'field_iem_note',
+                        'key' => 'field_iem_occasionDescription',
                         'label' => __('Note', 'api-internal-events-manager'),
-                        'name' => 'note',
+                        'name' => 'description',
                         'aria-label' => '',
                         'type' => 'text',
                         'instructions' => '',

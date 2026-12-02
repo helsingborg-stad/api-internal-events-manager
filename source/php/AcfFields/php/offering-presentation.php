@@ -51,9 +51,9 @@ if (function_exists('acf_add_local_field_group')) {
                 'placeholder' => __('https://', 'api-internal-events-manager'),
             ),
             2 => array(
-                'key' => 'field_iem_externalUrl',
+                'key' => 'field_iem_url',
                 'label' => __('External link', 'api-internal-events-manager'),
-                'name' => 'externalUrl',
+                'name' => 'url',
                 'aria-label' => '',
                 'type' => 'url',
                 'instructions' => __('Read more about the offering.', 'api-internal-events-manager'),

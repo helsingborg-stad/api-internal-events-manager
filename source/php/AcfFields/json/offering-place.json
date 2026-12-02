@@ -4,9 +4,9 @@
         "title": "Place",
         "fields": [
             {
-                "key": "field_iem_attendanceMode",
+                "key": "field_iem_attendancemode",
                 "label": "Attendance mode",
-                "name": "attendanceMode",
+                "name": "attendancemode",
                 "aria-label": "",
                 "type": "button_group",
                 "instructions": "",
@@ -20,7 +20,7 @@
                 "choices": {
                     "offline": "On site",
                     "online": "Online",
-                    "hybrid": "On site and online"
+                    "mixed": "On site and online"
                 },
                 "default_value": "offline",
                 "return_format": "value",
@@ -38,7 +38,7 @@
                 "conditional_logic": [
                     [
                         {
-                            "field": "field_iem_attendanceMode",
+                            "field": "field_iem_attendancemode",
                             "operator": "!=",
                             "value": "online"
                         }
@@ -69,7 +69,7 @@
                 "conditional_logic": [
                     [
                         {
-                            "field": "field_iem_attendanceMode",
+                            "field": "field_iem_attendancemode",
                             "operator": "!=",
                             "value": "online"
                         }
@@ -97,7 +97,7 @@
                 "conditional_logic": [
                     [
                         {
-                            "field": "field_iem_attendanceMode",
+                            "field": "field_iem_attendancemode",
                             "operator": "!=",
                             "value": "online"
                         },
@@ -119,9 +119,9 @@
                 "height": ""
             },
             {
-                "key": "field_iem_onlineUrl",
+                "key": "field_iem_onlineAttendenceUrl",
                 "label": "Online link",
-                "name": "onlineUrl",
+                "name": "onlineAttendenceUrl",
                 "aria-label": "",
                 "type": "url",
                 "instructions": "",
@@ -129,7 +129,7 @@
                 "conditional_logic": [
                     [
                         {
-                            "field": "field_iem_attendanceMode",
+                            "field": "field_iem_attendancemode",
                             "operator": "!=",
                             "value": "offline"
                         }

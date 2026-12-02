@@ -6,9 +6,9 @@ if (function_exists('acf_add_local_field_group')) {
         'title' => __('Place', 'api-internal-events-manager'),
         'fields' => array(
             0 => array(
-                'key' => 'field_iem_attendanceMode',
+                'key' => 'field_iem_attendancemode',
                 'label' => __('Attendance mode', 'api-internal-events-manager'),
-                'name' => 'attendanceMode',
+                'name' => 'attendancemode',
                 'aria-label' => '',
                 'type' => 'button_group',
                 'instructions' => '',
@@ -22,7 +22,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'choices' => array(
                     'offline' => __('On site', 'api-internal-events-manager'),
                     'online' => __('Online', 'api-internal-events-manager'),
-                    'hybrid' => __('On site and online', 'api-internal-events-manager'),
+                    'mixed' => __('On site and online', 'api-internal-events-manager'),
                 ),
                 'default_value' => 'offline',
                 'return_format' => 'value',
@@ -40,7 +40,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'conditional_logic' => array(
                     0 => array(
                         0 => array(
-                            'field' => 'field_iem_attendanceMode',
+                            'field' => 'field_iem_attendancemode',
                             'operator' => '!=',
                             'value' => 'online',
                         ),
@@ -71,7 +71,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'conditional_logic' => array(
                     0 => array(
                         0 => array(
-                            'field' => 'field_iem_attendanceMode',
+                            'field' => 'field_iem_attendancemode',
                             'operator' => '!=',
                             'value' => 'online',
                         ),
@@ -99,7 +99,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'conditional_logic' => array(
                     0 => array(
                         0 => array(
-                            'field' => 'field_iem_attendanceMode',
+                            'field' => 'field_iem_attendancemode',
                             'operator' => '!=',
                             'value' => 'online',
                         ),
@@ -121,9 +121,9 @@ if (function_exists('acf_add_local_field_group')) {
                 'height' => '',
             ),
             4 => array(
-                'key' => 'field_iem_onlineUrl',
+                'key' => 'field_iem_onlineAttendenceUrl',
                 'label' => __('Online link', 'api-internal-events-manager'),
-                'name' => 'onlineUrl',
+                'name' => 'onlineAttendenceUrl',
                 'aria-label' => '',
                 'type' => 'url',
                 'instructions' => '',
@@ -131,7 +131,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'conditional_logic' => array(
                     0 => array(
                         0 => array(
-                            'field' => 'field_iem_attendanceMode',
+                            'field' => 'field_iem_attendancemode',
                             'operator' => '!=',
                             'value' => 'offline',
                         ),

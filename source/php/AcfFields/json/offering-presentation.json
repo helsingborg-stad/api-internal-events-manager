@@ -49,9 +49,9 @@
                 "placeholder": "https://"
             },
             {
-                "key": "field_iem_externalUrl",
+                "key": "field_iem_url",
                 "label": "External link",
-                "name": "externalUrl",
+                "name": "url",
                 "aria-label": "",
                 "type": "url",
                 "instructions": "Read more about the offering.",

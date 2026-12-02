@@ -27,11 +27,13 @@ filters on taxonomies out of the box, e.g. `/wp/v2/offerings?school-form=12&subj
 The remaining data are ACF fields, returned under `acf` in the REST response
 (add `acf_format=standard` for formatted dates and term objects):
 
-- **Presentation:** `images`, `video`, `externalUrl`
-- **Place:** `attendanceMode`, `locationType`, `locationName`, `locationAddress`, `onlineUrl`
-- **Time:** `occasions` (date, start, end, note), `availabilityText`, `availableFrom`, `availableUntil`, `bookingPeriod`
+- **Presentation:** `images`, `video`, `url`
+- **Place:** `attendancemode` (`offline`, `online`, `mixed`), `locationType`, `locationName`, `locationAddress`, `onlineAttendenceUrl`
+- **Time:** `occasions` (`date`, `startTime`, `endTime`, `description`), `availabilityText`, `availableFrom`, `availableUntil`, `bookingPeriod`
 - **Registration:** `registrationDeadlines`, `registrationMethod`, `registrationUrl`, `registrationEmail`, `registrationInfo`
-- **Price:** `isFree`, `prices` (label, price, unit), `priceInfo`
+- **Price:** `isFree`, `pricesList` (`priceLabel`, `price`, `unit`), `priceInfo`
+
+Fields that also exist in [api-event-manager](https://github.com/helsingborg-stad/api-event-manager) use the same names (`url`, `images`, `attendancemode`, `locationName`, `locationAddress`, `onlineAttendenceUrl`, `occasions`, `pricesList`), so the event mappers in schema.org-transformer can be reused.
 
 Field groups live in `source/php/AcfFields/` and are loaded with
 [acf-export-manager](https://github.com/helsingborg-stad/acf-export-manager).
