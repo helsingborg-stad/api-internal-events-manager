@@ -24,9 +24,9 @@
                 "ui_off_text": ""
             },
             {
-                "key": "field_iem_prices",
+                "key": "field_iem_pricesList",
                 "label": "Prices",
-                "name": "prices",
+                "name": "pricesList",
                 "aria-label": "",
                 "type": "repeater",
                 "instructions": "",
@@ -72,7 +72,7 @@
                         "placeholder": "E.g. Student",
                         "prepend": "",
                         "append": "",
-                        "parent_repeater": "field_iem_prices"
+                        "parent_repeater": "field_iem_pricesList"
                     },
                     {
                         "key": "field_iem_price",
@@ -95,7 +95,7 @@
                         "step": "",
                         "prepend": "",
                         "append": "SEK",
-                        "parent_repeater": "field_iem_prices"
+                        "parent_repeater": "field_iem_pricesList"
                     },
                     {
                         "key": "field_iem_unit",
@@ -125,7 +125,7 @@
                         "ui": 0,
                         "ajax": 0,
                         "placeholder": "",
-                        "parent_repeater": "field_iem_prices"
+                        "parent_repeater": "field_iem_pricesList"
                     }
                 ]
             },

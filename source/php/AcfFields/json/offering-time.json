@@ -81,9 +81,9 @@
                         "parent_repeater": "field_iem_occasions"
                     },
                     {
-                        "key": "field_iem_note",
+                        "key": "field_iem_occasionDescription",
                         "label": "Note",
-                        "name": "note",
+                        "name": "description",
                         "aria-label": "",
                         "type": "text",
                         "instructions": "",
