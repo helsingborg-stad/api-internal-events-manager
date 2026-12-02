@@ -40,7 +40,7 @@ abstract class PostType implements Hookable
         return[
             'name'               => $labelPlural,
             'singular_name'      => $labelSingular,
-            'add_new'            => $this->wpService->__('Add New %s', 'api-internal-events-manager'),
+            'add_new'            => sprintf($this->wpService->__('Add New %s', 'api-internal-events-manager'), strtolower($labelSingular)),
             'add_new_item'       => sprintf($this->wpService->__('Add new %s', 'api-internal-events-manager'), strtolower($labelSingular)),
             'edit_item'          => sprintf($this->wpService->__('Edit %s', 'api-internal-events-manager'), strtolower($labelSingular)),
             'new_item'           => sprintf($this->wpService->__('New %s', 'api-internal-events-manager'), strtolower($labelSingular)),
