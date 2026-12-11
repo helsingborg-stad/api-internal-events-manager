@@ -28,24 +28,33 @@ class SchoolForm extends Taxonomy
 
     public function getLabelSingular(): string
     {
-        return $this->wpService->__('School form', 'api-internal-events-manager');
+        return $this->wpService->__('Target group', 'api-internal-events-manager');
     }
 
     public function getLabelPlural(): string
     {
-        return $this->wpService->__('School forms', 'api-internal-events-manager');
+        return $this->wpService->__('Target groups', 'api-internal-events-manager');
     }
 
+    /**
+     * School stages in the order of the school system. Adapted compulsory and
+     * upper secondary school are part of their stage, so they have no term of
+     * their own.
+     */
     public function getSeed(): array
     {
         return [
             'preschool'           => $this->wpService->__('Preschool', 'api-internal-events-manager'),
-            'f-3'                 => 'F-3',
-            '4-6'                 => '4-6',
-            '7-9'                 => '7-9',
-            'upper-secondary'     => $this->wpService->__('Upper secondary school', 'api-internal-events-manager'),
-            'adapted-school'      => $this->wpService->__('Adapted school', 'api-internal-events-manager'),
             'after-school-centre' => $this->wpService->__('After-school centre', 'api-internal-events-manager'),
+            'f-3'                 => $this->wpService->__('Lower stage (F–3)', 'api-internal-events-manager'),
+            '4-6'                 => $this->wpService->__('Middle stage (4–6)', 'api-internal-events-manager'),
+            '7-9'                 => $this->wpService->__('Upper stage (7–9)', 'api-internal-events-manager'),
+            'upper-secondary'     => $this->wpService->__('Upper secondary school', 'api-internal-events-manager'),
         ];
+    }
+
+    public function sortsBySeed(): bool
+    {
+        return true;
     }
 }

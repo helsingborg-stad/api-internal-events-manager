@@ -53,11 +53,11 @@
             },
             {
                 "key": "field_iem_schoolForm",
-                "label": "School forms",
+                "label": "Target groups",
                 "name": "schoolForm",
                 "aria-label": "",
                 "type": "taxonomy",
-                "instructions": "",
+                "instructions": "Adapted compulsory school and adapted upper secondary school are included in each stage.",
                 "required": 1,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -77,11 +77,11 @@
             },
             {
                 "key": "field_iem_audienceNote",
-                "label": "Audience note",
+                "label": "Target group, comment",
                 "name": "audienceNote",
                 "aria-label": "",
                 "type": "text",
-                "instructions": "Free text when the school forms are not precise enough, e.g. \"From grade 4 and up\".",
+                "instructions": "Narrows down within the selected target groups. It does not replace them.",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -91,33 +91,9 @@
                 },
                 "default_value": "",
                 "maxlength": "",
-                "placeholder": "",
+                "placeholder": "E.g. Only for grade 3",
                 "prepend": "",
                 "append": ""
-            },
-            {
-                "key": "field_iem_participants",
-                "label": "Participants",
-                "name": "participants",
-                "aria-label": "",
-                "type": "taxonomy",
-                "instructions": "Does the offering involve students?",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "",
-                    "class": "",
-                    "id": ""
-                },
-                "taxonomy": "participants",
-                "add_term": 0,
-                "save_terms": 1,
-                "load_terms": 1,
-                "return_format": "id",
-                "field_type": "checkbox",
-                "allow_null": 0,
-                "multiple": 0,
-                "bidirectional": 0
             },
             {
                 "key": "field_iem_staffRole",
@@ -144,8 +120,32 @@
                 "bidirectional": 0
             },
             {
+                "key": "field_iem_participants",
+                "label": "Participants",
+                "name": "participants",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "Does the offering involve students?",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "participants",
+                "add_term": 0,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "checkbox",
+                "allow_null": 0,
+                "multiple": 0,
+                "bidirectional": 0
+            },
+            {
                 "key": "field_iem_subject",
-                "label": "Subjects",
+                "label": "Subjects and areas",
                 "name": "subject",
                 "aria-label": "",
                 "type": "taxonomy",
@@ -162,7 +162,7 @@
                 "save_terms": 1,
                 "load_terms": 1,
                 "return_format": "id",
-                "field_type": "checkbox",
+                "field_type": "multi_select",
                 "allow_null": 0,
                 "multiple": 0,
                 "bidirectional": 0

@@ -33,7 +33,7 @@
                 "name": "locationType",
                 "aria-label": "",
                 "type": "button_group",
-                "instructions": "\"At your school\" means the organizer comes to (or delivers to) the booking school.",
+                "instructions": "\"We come to you\" means the organizer comes to (or delivers to) the booking school.",
                 "required": 0,
                 "conditional_logic": [
                     [
@@ -51,7 +51,7 @@
                 },
                 "choices": {
                     "venue": "At a venue",
-                    "school": "At your school"
+                    "school": "We come to you"
                 },
                 "default_value": "venue",
                 "return_format": "value",
@@ -64,7 +64,7 @@
                 "name": "locationName",
                 "aria-label": "",
                 "type": "text",
-                "instructions": "",
+                "instructions": "Only filled in if the offering takes place at a venue.",
                 "required": 0,
                 "conditional_logic": [
                     [
@@ -92,7 +92,7 @@
                 "name": "locationAddress",
                 "aria-label": "",
                 "type": "google_map",
-                "instructions": "",
+                "instructions": "Only filled in if the offering takes place at a venue.",
                 "required": 0,
                 "conditional_logic": [
                     [

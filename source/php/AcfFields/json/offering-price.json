@@ -54,27 +54,6 @@
                 "rows_per_page": 20,
                 "sub_fields": [
                     {
-                        "key": "field_iem_priceLabel",
-                        "label": "Price label",
-                        "name": "priceLabel",
-                        "aria-label": "",
-                        "type": "text",
-                        "instructions": "",
-                        "required": 0,
-                        "conditional_logic": 0,
-                        "wrapper": {
-                            "width": "",
-                            "class": "",
-                            "id": ""
-                        },
-                        "default_value": "",
-                        "maxlength": "",
-                        "placeholder": "E.g. Student",
-                        "prepend": "",
-                        "append": "",
-                        "parent_repeater": "field_iem_pricesList"
-                    },
-                    {
                         "key": "field_iem_price",
                         "label": "Price",
                         "name": "price",
@@ -125,6 +104,27 @@
                         "ui": 0,
                         "ajax": 0,
                         "placeholder": "",
+                        "parent_repeater": "field_iem_pricesList"
+                    },
+                    {
+                        "key": "field_iem_priceLabel",
+                        "label": "Price label",
+                        "name": "priceLabel",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Only needed if the offering has several prices.",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "E.g. Accompanying adult",
+                        "prepend": "",
+                        "append": "",
                         "parent_repeater": "field_iem_pricesList"
                     }
                 ]

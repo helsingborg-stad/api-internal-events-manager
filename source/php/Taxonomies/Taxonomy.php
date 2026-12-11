@@ -3,13 +3,16 @@
 namespace InternalEventsManager\Taxonomies;
 
 use InternalEventsManager\HooksRegistrar\Hookable;
+use WP_Term;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
+use WpService\Contracts\AddFilter;
 use WpService\Contracts\GetOption;
 use WpService\Contracts\RegisterTaxonomy;
 use WpService\Contracts\TermExists;
 use WpService\Contracts\UpdateOption;
 use WpService\Contracts\WpInsertTerm;
+use WpService\Contracts\WpUpdateTerm;
 
 abstract class Taxonomy implements Hookable
 {
@@ -20,7 +23,7 @@ abstract class Taxonomy implements Hookable
     abstract public function getLabelPlural(): string;
 
     public function __construct(
-        protected AddAction&RegisterTaxonomy&__&GetOption&UpdateOption&TermExists&WpInsertTerm $wpService
+        protected AddAction&AddFilter&RegisterTaxonomy&__&GetOption&UpdateOption&TermExists&WpInsertTerm&WpUpdateTerm $wpService
     ) {
     }
 
@@ -28,6 +31,10 @@ abstract class Taxonomy implements Hookable
     {
         $this->wpService->addAction('init', [$this, 'register']);
         $this->wpService->addAction('init', [$this, 'seed']);
+
+        if ($this->sortsBySeed()) {
+            $this->wpService->addFilter('get_terms', [$this, 'sortTermsBySeed'], 10, 3);
+        }
     }
 
     public function register(): void
@@ -65,8 +72,10 @@ abstract class Taxonomy implements Hookable
     }
 
     /**
-     * Creates the seed terms once per site. A hash of the seed slugs is stored
-     * in an option, so the terms are only checked again when the seed changes.
+     * Creates missing seed terms and gives existing ones the seed name. A hash
+     * of the seed (slugs and names) is stored in an option, so the terms are
+     * only checked again when the seed changes. Terms that are no longer in the
+     * seed are left as they are, since posts may still use them.
      */
     public function seed(): void
     {
@@ -77,29 +86,68 @@ abstract class Taxonomy implements Hookable
         }
 
         $optionName = 'internal_events_manager_seeded_' . $this->getName();
-        $seedHash   = md5(implode(',', array_keys($seed)));
+        $seedHash   = md5((string) json_encode($seed));
 
         if ($this->wpService->getOption($optionName) === $seedHash) {
             return;
         }
 
-        $allTermsExist = true;
+        $allTermsSeeded = true;
 
         foreach ($seed as $slug => $name) {
-            if ($this->wpService->termExists($slug, $this->getName())) {
-                continue;
-            }
+            $existing = $this->wpService->termExists($slug, $this->getName());
 
-            $result = $this->wpService->wpInsertTerm($name, $this->getName(), ['slug' => $slug]);
+            $result = is_array($existing)
+                ? $this->wpService->wpUpdateTerm((int) $existing['term_id'], $this->getName(), ['name' => $name])
+                : $this->wpService->wpInsertTerm($name, $this->getName(), ['slug' => $slug]);
 
             if ($result instanceof \WP_Error) {
-                $allTermsExist = false;
+                $allTermsSeeded = false;
             }
         }
 
-        if ($allTermsExist) {
+        if ($allTermsSeeded) {
             $this->wpService->updateOption($optionName, $seedHash, false);
         }
+    }
+
+    /**
+     * Whether terms are listed in seed order instead of by name.
+     */
+    public function sortsBySeed(): bool
+    {
+        return false;
+    }
+
+    /**
+     * Orders this taxonomy's terms as in the seed when they are queried by name,
+     * which is the default for both get_terms() and the REST API. Terms that are
+     * not in the seed keep their order after the seeded ones.
+     *
+     * @param mixed $terms A list of terms, or a count when fields is 'count'.
+     * @param array|null $taxonomies
+     * @param array $args
+     * @return mixed
+     */
+    public function sortTermsBySeed(mixed $terms, ?array $taxonomies, array $args): mixed
+    {
+        if (!is_array($terms) || $taxonomies !== [$this->getName()] || ($args['orderby'] ?? 'name') !== 'name') {
+            return $terms;
+        }
+
+        foreach ($terms as $term) {
+            if (!$term instanceof WP_Term) {
+                return $terms;
+            }
+        }
+
+        $position = array_flip(array_keys($this->getSeed()));
+        $order    = ($args['order'] ?? 'ASC') === 'DESC' ? -1 : 1;
+
+        $rank = fn (WP_Term $term): int => $position[$term->slug] ?? PHP_INT_MAX;
+        usort($terms, fn (WP_Term $a, WP_Term $b): int => $rank($a) <=> $rank($b));
+
+        return $order === 1 ? $terms : array_reverse($terms);
     }
 
     /**

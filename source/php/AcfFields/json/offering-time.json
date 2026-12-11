@@ -4,12 +4,30 @@
         "title": "Time",
         "fields": [
             {
+                "key": "field_iem_fixedDatesHeading",
+                "label": "",
+                "name": "",
+                "aria-label": "",
+                "type": "message",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Offerings with fixed dates",
+                "new_lines": "",
+                "esc_html": 0
+            },
+            {
                 "key": "field_iem_occasions",
-                "label": "Occasions",
+                "label": "Dates and times",
                 "name": "occasions",
                 "aria-label": "",
                 "type": "repeater",
-                "instructions": "For offerings with fixed dates. Add one row per occasion.",
+                "instructions": "",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -22,7 +40,7 @@
                 "min": 0,
                 "max": 0,
                 "collapsed": "",
-                "button_label": "Add occasion",
+                "button_label": "Add date",
                 "rows_per_page": 20,
                 "sub_fields": [
                     {
@@ -104,12 +122,30 @@
                 ]
             },
             {
+                "key": "field_iem_noFixedDatesHeading",
+                "label": "",
+                "name": "",
+                "aria-label": "",
+                "type": "message",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Offerings without fixed dates",
+                "new_lines": "",
+                "esc_html": 0
+            },
+            {
                 "key": "field_iem_availabilityText",
                 "label": "Availability",
                 "name": "availabilityText",
                 "aria-label": "",
                 "type": "text",
-                "instructions": "For offerings without fixed dates.",
+                "instructions": "Describe when and how the offering is available, e.g. by agreement or several periods.",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -119,13 +155,13 @@
                 },
                 "default_value": "",
                 "maxlength": "",
-                "placeholder": "E.g. Offered on request during the school year",
+                "placeholder": "E.g. By agreement, or February–April",
                 "prepend": "",
                 "append": ""
             },
             {
                 "key": "field_iem_availableFrom",
-                "label": "Available from",
+                "label": "Runs from",
                 "name": "availableFrom",
                 "aria-label": "",
                 "type": "date_picker",
@@ -143,11 +179,11 @@
             },
             {
                 "key": "field_iem_availableUntil",
-                "label": "Available until",
+                "label": "Runs until",
                 "name": "availableUntil",
                 "aria-label": "",
                 "type": "date_picker",
-                "instructions": "",
+                "instructions": "Set an end date, e.g. the end of the school year, so that the offering does not stay published forever.",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -160,24 +196,40 @@
                 "first_day": 1
             },
             {
-                "key": "field_iem_bookingPeriod",
-                "label": "Booking period",
-                "name": "bookingPeriod",
+                "key": "field_iem_bookableFrom",
+                "label": "Bookable from",
+                "name": "bookableFrom",
                 "aria-label": "",
-                "type": "text",
-                "instructions": "",
+                "type": "date_picker",
+                "instructions": "If left empty, the offering is bookable while it runs.",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
-                    "width": "",
+                    "width": "50",
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
-                "maxlength": "",
-                "placeholder": "E.g. One term",
-                "prepend": "",
-                "append": ""
+                "display_format": "Y-m-d",
+                "return_format": "Y-m-d",
+                "first_day": 1
+            },
+            {
+                "key": "field_iem_bookableUntil",
+                "label": "Bookable until",
+                "name": "bookableUntil",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "If left empty, the offering is bookable while it runs.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "Y-m-d",
+                "return_format": "Y-m-d",
+                "first_day": 1
             }
         ],
         "location": [

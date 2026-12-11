@@ -35,7 +35,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'name' => 'locationType',
                 'aria-label' => '',
                 'type' => 'button_group',
-                'instructions' => __('"At your school" means the organizer comes to (or delivers to) the booking school.', 'api-internal-events-manager'),
+                'instructions' => __('"We come to you" means the organizer comes to (or delivers to) the booking school.', 'api-internal-events-manager'),
                 'required' => 0,
                 'conditional_logic' => array(
                     0 => array(
@@ -53,7 +53,7 @@ if (function_exists('acf_add_local_field_group')) {
                 ),
                 'choices' => array(
                     'venue' => __('At a venue', 'api-internal-events-manager'),
-                    'school' => __('At your school', 'api-internal-events-manager'),
+                    'school' => __('We come to you', 'api-internal-events-manager'),
                 ),
                 'default_value' => 'venue',
                 'return_format' => 'value',
@@ -66,7 +66,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'name' => 'locationName',
                 'aria-label' => '',
                 'type' => 'text',
-                'instructions' => '',
+                'instructions' => __('Only filled in if the offering takes place at a venue.', 'api-internal-events-manager'),
                 'required' => 0,
                 'conditional_logic' => array(
                     0 => array(
@@ -94,7 +94,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'name' => 'locationAddress',
                 'aria-label' => '',
                 'type' => 'google_map',
-                'instructions' => '',
+                'instructions' => __('Only filled in if the offering takes place at a venue.', 'api-internal-events-manager'),
                 'required' => 0,
                 'conditional_logic' => array(
                     0 => array(

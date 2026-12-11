@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Internal Events Manager 0.1.0\n"
+"Project-Id-Version: Internal Events Manager 0.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/api-internal-events-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T13:05:59+00:00\n"
+"POT-Creation-Date: 2026-12-11T13:09:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: api-internal-events-manager\n"
@@ -59,35 +59,43 @@ msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:58
 #: source/php/Taxonomies/SchoolForm.php:36
-msgid "School forms"
+msgid "Target groups"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-filters.php:62
+msgid "Adapted compulsory school and adapted upper secondary school are included in each stage."
 msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:82
-msgid "Audience note"
+msgid "Target group, comment"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:86
-msgid "Free text when the school forms are not precise enough, e.g. \"From grade 4 and up\"."
+msgid "Narrows down within the selected target groups. It does not replace them."
+msgstr ""
+
+#: source/php/AcfFields/php/offering-filters.php:96
+msgid "E.g. Only for grade 3"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:102
+#: source/php/Taxonomies/StaffRole.php:36
+msgid "Staff roles"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-filters.php:126
 #: source/php/Taxonomies/Participants.php:31
 #: source/php/Taxonomies/Participants.php:36
 msgid "Participants"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-filters.php:106
+#: source/php/AcfFields/php/offering-filters.php:130
 msgid "Does the offering involve students?"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-filters.php:126
-#: source/php/Taxonomies/StaffRole.php:36
-msgid "Staff roles"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:150
 #: source/php/Taxonomies/Subject.php:36
-msgid "Subjects"
+msgid "Subjects and areas"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-filters.php:174
@@ -120,7 +128,7 @@ msgid "Where"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-place.php:38
-msgid "\"At your school\" means the organizer comes to (or delivers to) the booking school."
+msgid "\"We come to you\" means the organizer comes to (or delivers to) the booking school."
 msgstr ""
 
 #: source/php/AcfFields/php/offering-place.php:55
@@ -128,11 +136,16 @@ msgid "At a venue"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-place.php:56
-msgid "At your school"
+msgid "We come to you"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-place.php:65
 msgid "Location name"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-place.php:69
+#: source/php/AcfFields/php/offering-place.php:97
+msgid "Only filled in if the offering takes place at a venue."
 msgstr ""
 
 #: source/php/AcfFields/php/offering-place.php:87
@@ -179,7 +192,7 @@ msgid "Read more about the offering."
 msgstr ""
 
 #: source/php/AcfFields/php/offering-price.php:6
-#: source/php/AcfFields/php/offering-price.php:81
+#: source/php/AcfFields/php/offering-price.php:60
 msgid "Price"
 msgstr ""
 
@@ -195,36 +208,40 @@ msgstr ""
 msgid "Add price"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:60
-msgid "Price label"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-price.php:74
-msgid "E.g. Student"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-price.php:104
+#: source/php/AcfFields/php/offering-price.php:83
 msgid "Unit"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:117
+#: source/php/AcfFields/php/offering-price.php:96
 msgid "per person"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:118
+#: source/php/AcfFields/php/offering-price.php:97
 msgid "per student"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:119
+#: source/php/AcfFields/php/offering-price.php:98
 msgid "per term"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:120
+#: source/php/AcfFields/php/offering-price.php:99
 msgid "per occasion"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-price.php:121
+#: source/php/AcfFields/php/offering-price.php:100
 msgid "total"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-price.php:113
+msgid "Price label"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-price.php:117
+msgid "Only needed if the offering has several prices."
+msgstr ""
+
+#: source/php/AcfFields/php/offering-price.php:127
+msgid "E.g. Accompanying adult"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-price.php:136
@@ -252,7 +269,7 @@ msgid "Add deadline"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-registration.php:32
-#: source/php/AcfFields/php/offering-time.php:32
+#: source/php/AcfFields/php/offering-time.php:50
 msgid "Date"
 msgstr ""
 
@@ -300,60 +317,73 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:10
-msgid "Occasions"
+#: source/php/AcfFields/php/offering-time.php:22
+msgid "Offerings with fixed dates"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:14
-msgid "For offerings with fixed dates. Add one row per occasion."
+#: source/php/AcfFields/php/offering-time.php:28
+msgid "Dates and times"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:27
-msgid "Add occasion"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-time.php:51
-msgid "Start time"
+#: source/php/AcfFields/php/offering-time.php:45
+msgid "Add date"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-time.php:69
-msgid "End time"
+msgid "Start time"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-time.php:87
+msgid "End time"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:105
 msgid "Note"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:101
+#: source/php/AcfFields/php/offering-time.php:119
 msgid "E.g. Session 1"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:110
+#: source/php/AcfFields/php/offering-time.php:140
+msgid "Offerings without fixed dates"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:146
 msgid "Availability"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:114
-msgid "For offerings without fixed dates."
+#: source/php/AcfFields/php/offering-time.php:150
+msgid "Describe when and how the offering is available, e.g. by agreement or several periods."
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:124
-msgid "E.g. Offered on request during the school year"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-time.php:130
-msgid "Available from"
-msgstr ""
-
-#: source/php/AcfFields/php/offering-time.php:148
-msgid "Available until"
+#: source/php/AcfFields/php/offering-time.php:160
+msgid "E.g. By agreement, or February–April"
 msgstr ""
 
 #: source/php/AcfFields/php/offering-time.php:166
-msgid "Booking period"
+msgid "Runs from"
 msgstr ""
 
-#: source/php/AcfFields/php/offering-time.php:180
-msgid "E.g. One term"
+#: source/php/AcfFields/php/offering-time.php:184
+msgid "Runs until"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:188
+msgid "Set an end date, e.g. the end of the school year, so that the offering does not stay published forever."
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:202
+msgid "Bookable from"
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:206
+#: source/php/AcfFields/php/offering-time.php:224
+msgid "If left empty, the offering is bookable while it runs."
+msgstr ""
+
+#: source/php/AcfFields/php/offering-time.php:220
+msgid "Bookable until"
 msgstr ""
 
 #: source/php/PostTypes/Offering.php:37
@@ -370,13 +400,13 @@ msgid "Add New %s"
 msgstr ""
 
 #: source/php/PostTypes/PostType.php:44
-#: source/php/Taxonomies/Taxonomy.php:52
+#: source/php/Taxonomies/Taxonomy.php:64
 #, php-format
 msgid "Add new %s"
 msgstr ""
 
 #: source/php/PostTypes/PostType.php:45
-#: source/php/Taxonomies/Taxonomy.php:50
+#: source/php/Taxonomies/Taxonomy.php:62
 #, php-format
 msgid "Edit %s"
 msgstr ""
@@ -392,13 +422,13 @@ msgid "View %s"
 msgstr ""
 
 #: source/php/PostTypes/PostType.php:48
-#: source/php/Taxonomies/Taxonomy.php:45
+#: source/php/Taxonomies/Taxonomy.php:57
 #, php-format
 msgid "Search %s"
 msgstr ""
 
 #: source/php/PostTypes/PostType.php:49
-#: source/php/Taxonomies/Taxonomy.php:57
+#: source/php/Taxonomies/Taxonomy.php:69
 #, php-format
 msgid "No %s found"
 msgstr ""
@@ -409,7 +439,7 @@ msgid "No %s found in trash"
 msgstr ""
 
 #: source/php/PostTypes/PostType.php:51
-#: source/php/Taxonomies/Taxonomy.php:49
+#: source/php/Taxonomies/Taxonomy.php:61
 #, php-format
 msgid "Parent %s:"
 msgstr ""
@@ -451,23 +481,31 @@ msgid "Without students"
 msgstr ""
 
 #: source/php/Taxonomies/SchoolForm.php:31
-msgid "School form"
-msgstr ""
-
-#: source/php/Taxonomies/SchoolForm.php:42
-msgid "Preschool"
-msgstr ""
-
-#: source/php/Taxonomies/SchoolForm.php:46
-msgid "Upper secondary school"
+msgid "Target group"
 msgstr ""
 
 #: source/php/Taxonomies/SchoolForm.php:47
-msgid "Adapted school"
+msgid "Preschool"
 msgstr ""
 
 #: source/php/Taxonomies/SchoolForm.php:48
 msgid "After-school centre"
+msgstr ""
+
+#: source/php/Taxonomies/SchoolForm.php:49
+msgid "Lower stage (F–3)"
+msgstr ""
+
+#: source/php/Taxonomies/SchoolForm.php:50
+msgid "Middle stage (4–6)"
+msgstr ""
+
+#: source/php/Taxonomies/SchoolForm.php:51
+msgid "Upper stage (7–9)"
+msgstr ""
+
+#: source/php/Taxonomies/SchoolForm.php:52
+msgid "Upper secondary school"
 msgstr ""
 
 #: source/php/Taxonomies/StaffRole.php:31
@@ -499,77 +537,141 @@ msgid "All staff"
 msgstr ""
 
 #: source/php/Taxonomies/Subject.php:31
-msgid "Subject"
-msgstr ""
-
-#: source/php/Taxonomies/Subject.php:42
-msgid "Mathematics"
-msgstr ""
-
-#: source/php/Taxonomies/Subject.php:43
-msgid "Swedish"
-msgstr ""
-
-#: source/php/Taxonomies/Subject.php:44
-msgid "English"
-msgstr ""
-
-#: source/php/Taxonomies/Subject.php:45
-msgid "Science"
+msgid "Subject or area"
 msgstr ""
 
 #: source/php/Taxonomies/Subject.php:46
-msgid "Social studies"
+msgid "Art"
 msgstr ""
 
 #: source/php/Taxonomies/Subject.php:47
-msgid "Technology"
+msgid "Biology"
 msgstr ""
 
 #: source/php/Taxonomies/Subject.php:48
-msgid "Core values"
+msgid "Chemistry"
 msgstr ""
 
 #: source/php/Taxonomies/Subject.php:49
+msgid "Civics"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:50
+msgid "Crafts"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:51
+msgid "English"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:52
+msgid "Geography"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:53
+msgid "History"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:54
+msgid "Home and consumer studies"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:55
+msgid "Mathematics"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:56
+msgid "Modern languages"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:57
+msgid "Mother tongue"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:58
+msgid "Music"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:59
+msgid "Physical education and health"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:60
+msgid "Physics"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:61
+msgid "Religion"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:62
+msgid "Science"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:63
+msgid "Sign language for the hearing"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:64
+msgid "Social studies"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:65
+msgid "Swedish"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:66
+msgid "Swedish as a second language"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:67
+msgid "Technology"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:68
+msgid "Core values"
+msgstr ""
+
+#: source/php/Taxonomies/Subject.php:69
 msgid "Safety, health and study environment"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:46
+#: source/php/Taxonomies/Taxonomy.php:58
 #, php-format
 msgid "Popular %s"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:47
+#: source/php/Taxonomies/Taxonomy.php:59
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:48
+#: source/php/Taxonomies/Taxonomy.php:60
 #, php-format
 msgid "Parent %s"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:51
+#: source/php/Taxonomies/Taxonomy.php:63
 #, php-format
 msgid "Update %s"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:53
+#: source/php/Taxonomies/Taxonomy.php:65
 #, php-format
 msgid "New %s name"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:54
+#: source/php/Taxonomies/Taxonomy.php:66
 #, php-format
 msgid "Separate %s with commas"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:55
+#: source/php/Taxonomies/Taxonomy.php:67
 #, php-format
 msgid "Add or remove %s"
 msgstr ""
 
-#: source/php/Taxonomies/Taxonomy.php:56
+#: source/php/Taxonomies/Taxonomy.php:68
 #, php-format
 msgid "Choose from most used %s"
 msgstr ""

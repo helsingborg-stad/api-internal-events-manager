@@ -17,10 +17,10 @@ filters on taxonomies out of the box, e.g. `/wp/v2/offerings?school-form=12&subj
 | Taxonomy        | Purpose                                      |
 | --------------- | -------------------------------------------- |
 | `offering-type` | Upcoming dates or on demand                  |
-| `school-form`   | Preschool, F-3, 4-6, 7-9, upper secondary …  |
+| `school-form`   | Target groups: preschool, after-school centre and school stages (F–3, 4–6, 7–9, upper secondary). Adapted school is part of each stage |
 | `participants`  | With or without students                     |
 | `staff-role`    | Teachers, school leaders, student health …   |
-| `subject`       | School subjects                              |
+| `subject`       | Subjects and areas: compulsory school subjects, NO, SO and cross-curricular areas |
 | `label`         | E.g. digital, limited number of seats        |
 | `organization`  | Organizers                                   |
 
@@ -29,9 +29,9 @@ The remaining data are ACF fields, returned under `acf` in the REST response
 
 - **Presentation:** `images`, `video`, `url`
 - **Place:** `attendancemode` (`offline`, `online`, `mixed`), `locationType`, `locationName`, `locationAddress`, `onlineAttendenceUrl`
-- **Time:** `occasions` (`date`, `startTime`, `endTime`, `description`), `availabilityText`, `availableFrom`, `availableUntil`, `bookingPeriod`
+- **Time:** `occasions` (`date`, `startTime`, `endTime`, `description`), `availabilityText`, `availableFrom`, `availableUntil` (when the offering runs), `bookableFrom`, `bookableUntil` (when it can be booked; empty means while it runs)
 - **Registration:** `registrationDeadlines`, `registrationMethod`, `registrationUrl`, `registrationEmail`, `registrationInfo`
-- **Price:** `isFree`, `pricesList` (`priceLabel`, `price`, `unit`), `priceInfo`
+- **Price:** `isFree`, `pricesList` (`price`, `unit`, optional `priceLabel`), `priceInfo`
 
 Fields that also exist in [api-event-manager](https://github.com/helsingborg-stad/api-event-manager) use the same names (`url`, `images`, `attendancemode`, `locationName`, `locationAddress`, `onlineAttendenceUrl`, `occasions`, `pricesList`), so the event mappers in schema.org-transformer can be reused.
 
